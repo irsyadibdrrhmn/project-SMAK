@@ -215,66 +215,38 @@ Portal Berita
 </h2>
 
 <div class="grid md:grid-cols-3 gap-8">
-
+@forelse($latestNews as $item)
 <div class="bg-white rounded-xl shadow hover:shadow-xl transition overflow-hidden group" data-aos="zoom-in">
 
-<img src="https://picsum.photos/400/250"
-class="group-hover:scale-110 transition duration-500">
-
 <div class="p-5">
 
-<h3 class="font-semibold text-lg mb-2">
-Kegiatan Sekolah
-</h3>
-
-<p class="text-gray-600 text-sm">
-Kegiatan terbaru siswa SMAK Seminari Yohanes.
-</p>
-
-</div>
-
-</div>
-
-
-<div class="bg-white rounded-xl shadow hover:shadow-xl transition overflow-hidden group" data-aos="zoom-in" data-aos-delay="150">
-
-<img src="https://picsum.photos/401/250"
-class="group-hover:scale-110 transition duration-500">
-
-<div class="p-5">
+<p class="text-sm text-gray-500 mb-2">{{ $item->published_at?->format('d M Y') }}</p>
 
 <h3 class="font-semibold text-lg mb-2">
-Prestasi Siswa
+{{ $item->title }}
 </h3>
 
-<p class="text-gray-600 text-sm">
-Prestasi siswa dalam berbagai perlombaan.
+<p class="text-gray-600 text-sm mb-4">
+{{ $item->excerpt ?: \Illuminate\Support\Str::limit(strip_tags($item->content), 100) }}
 </p>
 
-</div>
-
-</div>
-
-
-<div class="bg-white rounded-xl shadow hover:shadow-xl transition overflow-hidden group" data-aos="zoom-in" data-aos-delay="300">
-
-<img src="https://picsum.photos/402/250"
-class="group-hover:scale-110 transition duration-500">
-
-<div class="p-5">
-
-<h3 class="font-semibold text-lg mb-2">
-Pengumuman Sekolah
-</h3>
-
-<p class="text-gray-600 text-sm">
-Informasi terbaru dari pihak sekolah.
-</p>
+<a href="{{ route('berita.show', $item->slug) }}" class="text-blue-600 font-semibold hover:underline">Baca selengkapnya →</a>
 
 </div>
 
 </div>
+@empty
+<div class="md:col-span-3 bg-white rounded-xl shadow p-6 text-center text-gray-600">
+Belum ada berita yang dipublikasikan.
+</div>
+@endforelse
 
+</div>
+
+<div class="text-center mt-10" data-aos="fade-up">
+<a href="{{ route('berita.index') }}" class="bg-blue-600 hover:bg-blue-700 px-6 py-3 rounded-lg font-semibold text-white inline-block">
+Lihat Semua Berita
+</a>
 </div>
 
 </div>
